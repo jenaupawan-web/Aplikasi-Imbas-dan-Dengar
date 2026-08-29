@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jom Kenal Suku Kata!</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts - Fredoka / Nunito for friendly typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Fredoka', sans-serif;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        .font-headline {
+            font-family: 'Nunito', sans-serif;
+        }
+        .pastel-bg {
+            background: linear-gradient(135deg, #FFF5F5 0%, #E6FFFA 50%, #EBF8FF 100%);
+        }
+        .btn-bounce {
+            transition: transform 0.1s ease, box-shadow 0.1s ease;
+        }
+        .btn-bounce:active {
+            transform: scale(0.95);
+        }
+        .card-shadow {
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+        }
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(3deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+        .animate-float {
+            animation: float 4s ease-in-out infinite;
+        }
+        @keyframes pulse-gentle {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        .animate-pulse-gentle {
+            animation: pulse-gentle 2s infinite;
+        }
+    </style>
+</head>
+<body class="pastel-bg min-h-screen text-slate-800 flex flex-col justify-between overflow-x-hidden">
+
+    <!-- BAR ATAS / HEADER SYSTEM -->
+    <header class="bg-white/80 backdrop-blur-md border-b-4 border-amber-300 p-3 sm:p-4 sticky top-0 z-40 shadow-sm">
+        <div class="max-w-5xl mx-auto flex justify-between items-center">
+            <!-- Tajuk Utama / LOGO -->
+            <button onclick="showScreen('home')" class="flex items-center gap-2 group text-left">
+                <div class="bg-amber-400 text-white p-2 sm:p-3 rounded-2xl shadow-inner group-hover:rotate-6 transition">
+                    <i class="fa-solid fa-shapes text-xl sm:text-2xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl sm:text-2xl font-black text-amber-500 tracking-wide font-headline leading-none">JOM KENAL</h1>
+                    <span class="text-xs sm:text-sm font-bold text-teal-600 tracking-wider">SUKU KATA!</span>
+                </div>
+            </button>
+
+            <!-- Skor Bintang & Lencana Ringkas -->
+            <div class="flex items-center gap-3">
+                <div class="bg-amber-100 border-2 border-amber-300 rounded-full px-4 py-1.5 flex items-center gap-2 shadow-sm">
+                    <i class="fa-solid fa-star text-amber-500 text-xl sm:text-2xl animate-bounce"></i>
+                    <span id="star-count" class="text-lg sm:text-2xl font-black text-amber-700">0</span>
+                </div>
+                <button onclick="showScreen('achievements')" class="bg-emerald-100 hover:bg-emerald-200 border-2 border-emerald-300 p-2 sm:px-4 sm:py-1.5 rounded-full flex items-center gap-2 transition">
+                    <i class="fa-solid fa-award text-emerald-600 text-xl sm:text-2xl"></i>
+                    <span class="hidden sm:inline font-bold text-emerald-800">Pencapaian</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- KANDUNGAN UTAMA / MAIN CONTAINER -->
+    <main class="flex-grow flex items-center justify-center p-3 sm:p-6">
+        <div class="w-full max-w-4xl mx-auto">
+
+            <!-- 1. HALAMAN UTAMA (HOME) -->
+            <div id="screen-home" class="screen-view text-center py-4">
+                <div class="relative inline-block mb-4">
+                    <!-- Watak Pembimbing -->
+                    <div class="animate-float mb-2 inline-block">
+                        <div class="w-28 h-28 sm:w-36 sm:h-36 bg-teal-400 rounded-full border-4 border-white shadow-lg flex items-center justify-center mx-auto relative overflow-hidden">
+                            <!-- SVG Kartun Kucing Pembimbing -->
+                            <svg class="w-24 h-24 sm:w-32 sm:h-32 text-white" viewBox="0 0 100 100" fill="currentColor">
+                                <circle cx="50" cy="55" r="30" fill="#FDBA74"/>
+                                <polygon points="25,35 35,15 45,30" fill="#F97316"/>
+                                <polygon points="75,35 65,15 55,30" fill="#F97316"/>
+                                <circle cx="40" cy="50" r="4" fill="#1E293B"/>
+                                <circle cx="60" cy="50" r="4" fill="#1E293B"/>
+                                <ellipse cx="50" cy="58" rx="5" ry="3" fill="#334155"/>
+                                <path d="M 45 63 Q 50 68 55 63" stroke="#334155" stroke-width="2" fill="none"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="bg-white px-4 py-2 rounded-2xl border-2 border-teal-300 shadow-sm inline-block text-sm sm:text-base font-bold text-teal-700">
+                        "Hai! Saya Si Comel. Mari belajar membaca suku kata!" 🐾
+                    </div>
+                </div>
+
+                <h2 class="text-3xl sm:text-5xl font-black text-teal-600 mb-6 font-headline tracking-wide">
+                    JOM KENAL SUKU KATA!
+                </h2>
+
+                <!-- Butang Menu Utama -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-xl mx-auto">
+                    <button onclick="startLearningSequence()" class="btn-bounce bg-gradient-to-r from-emerald-400 to-teal-500 hover:from-emerald-500 hover:to-teal-600 text-white font-black text-xl sm:text-2xl py-4 px-6 rounded-3xl border-b-8 border-teal-700 shadow-lg flex items-center justify-center gap-3">
+                        <i class="fa-solid fa-play text-2xl"></i> Mula Belajar
+                    </button>
+                    <button onclick="showScreen('activities-menu')" class="btn-bounce bg-gradient-to-r from-amber-400 to-orange-400 hover:from-amber-500 hover:to-orange-500 text-white font-black text-xl sm:text-2xl py-4 px-6 rounded-3xl border-b-8 border-orange-600 shadow-lg flex items-center justify-center gap-3">
+                        <i class="fa-solid fa-gamepad text-2xl"></i> Pilih Aktiviti
+                    </button>
+                    <button onclick="showScreen('challenges-menu')" class="btn-bounce bg-gradient-to-r from-sky-400 to-blue-500 hover:from-sky-500 hover:to-blue-600 text-white font-black text-xl sm:text-2xl py-4 px-6 rounded-3xl border-b-8 border-blue-700 shadow-lg flex items-center justify-center gap-3">
+                        <i class="fa-solid fa-trophy text-2xl"></i> Cabaran Suku Kata
+                    </button>
+                    <button onclick="showScreen('achievements')" class="btn-bounce bg-gradient-to-r from-purple-400 to-pink-500 hover:from-purple-500 hover:to-pink-600 text-white font-black text-xl sm:text-2xl py-4 px-6 rounded-3xl border-b-8 border-pink-700 shadow-lg flex items-center justify-center gap-3">
+                        <i class="fa-solid fa-medal text-2xl"></i> Pencapaian Saya
+                    </button>
+                </div>
+            </div>
+
+            <!-- MENU PILIHAN AKTIVITI -->
+            <div id="screen-activities-menu" class="screen-view hidden">
+                <div class="flex justify-between items-center mb-6">
+                    <button onclick="showScreen('home')" class="bg-slate-200 hover:bg-slate-300 font-bold px-4 py-2 rounded-2xl flex items-center gap-2">
+                        <i class="fa-solid fa-arrow-left"></i> Menu Utama
+                    </button>
+                    <h2 class="text-2xl sm:text-3xl font-black text-teal-700">PILIH AKTIVITI</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Akt 1 -->
+                    <button onclick="initAct1()" class="bg-white hover:bg-amber-50 border-4 border-amber-300 rounded-3xl p-5 text-left card-shadow flex items-center gap-4 group transition">
+                        <div class="w-16 h-16 bg-amber-400 text-white rounded-2xl flex items-center justify-center text-3xl shrink-0 group-hover:scale-110 transition">
+                            <i class="fa-solid fa-volume-high"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs font-bold bg-amber-200 text-amber-800 px-2.5 py-1 rounded-full">Aktiviti 1</span>
+                            <h3 class="text-xl font-black text-slate-800 mt-1">Dengar & Sebut</h3>
+                            <p class="text-sm text-slate-600">Dengar bunyi dan sebut suku kata bersama-sama.</p>
+                        </div>
+                    </button>
+                    <!-- Akt 2 -->
+                    <button onclick="initAct2()" class="bg-white hover:bg-emerald-50 border-4 border-emerald-300 rounded-3xl p-5 text-left card-shadow flex items-center gap-4 group transition">
+                        <div class="w-16 h-16 bg-emerald-400 text-white rounded-2xl flex items-center justify-center text-3xl shrink-0 group-hover:scale-110 transition">
+                            <i class="fa-solid fa-check-circle"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs font-bold bg-emerald-200 text-emerald-800 px-2.5 py-1 rounded-full">Aktiviti 2</span>
+                            <h3 class="text-xl font-black text-slate-800 mt-1">Pilih Suku Kata Betul</h3>
+                            <p class="text-sm text-slate-600">Lihat gambar dan pilih suku kata awal yang betul.</p>
+                        </div>
+                    </button>
+                    <!-- Akt 3 -->
+                    <button onclick="initAct3()" class="bg-white hover:bg-sky-50 border-4 border-sky-300 rounded-3xl p-5 text-left card-shadow flex items-center gap-4 group transition">
+                        <div class="w-16 h-16 bg-sky-400 text-white rounded-2xl flex items-center justify-center text-3xl shrink-0 group-hover:scale-110 transition">
+                            <i class="fa-solid fa-hand-pointer"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs font-bold bg-sky-200 text-sky-800 px-2.5 py-1 rounded-full">Aktiviti 3</span>
+                            <h3 class="text-xl font-black text-slate-800 mt-1">Padankan Suku Kata</h3>
+                            <p class="text-sm text-slate-600">Padankan kad suku kata dengan gambar yang sesuai.</p>
+                        </div>
+                    </button>
+                    <!-- Akt 4 -->
+                    <button onclick="initAct4()" class="bg-white hover:bg-purple-50 border-4 border-purple-300 rounded-3xl p-5 text-left card-shadow flex items-center gap-4 group transition">
+                        <div class="w-16 h-16 bg-purple-400 text-white rounded-2xl flex items-center justify-center text-3xl shrink-0 group-hover:scale-110 transition">
+                            <i class="fa-solid fa-cubes"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs font-bold bg-purple-200 text-purple-800 px-2.5 py-1 rounded-full">Aktiviti 4</span>
+                            <h3 class="text-xl font-black text-slate-800 mt-1">Bina Perkataan</h3>
+                            <p class="text-sm text-slate-600">Susun kad suku kata menjadi perkataan lengkap.</p>
+                        </div>
+                    </button>
+                    <!-- Akt 5 -->
+                    <button onclick="initAct5()" class="bg-white hover:bg-pink-50 border-4 border-pink-300 rounded-3xl p-5 text-left card-shadow flex items-center gap-4 group transition md:col-span-2">
+                        <div class="w-16 h-16 bg-pink-400 text-white rounded-2xl flex items-center justify-center text-3xl shrink-0 group-hover:scale-110 transition">
+                            <i class="fa-solid fa-bullseye"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs font-bold bg-pink-200 text-pink-800 px-2.5 py-1 rounded-full">Aktiviti 5</span>
+                            <h3 class="text-xl font-black text-slate-800 mt-1">Permainan Tangkap Suku Kata</h3>
+                            <p class="text-sm text-slate-600">Ketik suku kata sasaran yang muncul untuk mendapat mata bintang!</p>
+                        </div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- MENU CABARAN 3, 5, 9 SUKU KATA -->
+            <div id="screen-challenges-menu" class="screen-view hidden">
+                <div class="flex justify-between items-center mb-6">
+                    <button onclick="showScreen('home')" class="bg-slate-200 hover:bg-slate-300 font-bold px-4 py-2 rounded-2xl flex items-center gap-2">
+                        <i class="fa-solid fa-arrow-left"></i> Menu Utama
+                    </button>
+                    <h2 class="text-2xl sm:text-3xl font-black text-teal-700">CABARAN SUKU KATA</h2>
+                </div>
+
+                <div class="space-y-4 max-w-2xl mx-auto">
+                    <!-- Tahap 1 -->
+                    <button onclick="initChallenge(1)" class="w-full bg-white hover:bg-emerald-50 border-4 border-emerald-400 rounded-3xl p-6 text-left card-shadow flex items-center justify-between group transition">
+                        <div class="flex items-center gap-4">
+                            <div class="text-4xl">🌱</div>
+                            <div>
+                                <h3 class="text-2xl font-black text-emerald-600">TAHAP 1: 3 SUKU KATA</h3>
+                                <p class="text-slate-600 font-bold">BA, BI, BU</p>
+                            </div>
+                        </div>
+                        <div class="bg-emerald-500 text-white p-3 rounded-2xl group-hover:scale-110 transition">
+                            <i class="fa-solid fa-arrow-right text-xl"></i>
+                        </div>
+                    </button>
+
+                    <!-- Tahap 2 -->
+                    <button onclick="initChallenge(2)" class="w-full bg-white hover:bg-sky-50 border-4 border-sky-400 rounded-3xl p-6 text-left card-shadow flex items-center justify-between group transition">
+                        <div class="flex items-center gap-4">
+                            <div class="text-4xl">🌿</div>
+                            <div>
+                                <h3 class="text-2xl font-black text-sky-600">TAHAP 2: 5 SUKU KATA</h3>
+                                <p class="text-slate-600 font-bold">BA, BI, BU, MA, MI</p>
+                            </div>
+                        </div>
+                        <div class="bg-sky-500 text-white p-3 rounded-2xl group-hover:scale-110 transition">
+                            <i class="fa-solid fa-arrow-right text-xl"></i>
+                        </div>
+                    </button>
+
+                    <!-- Tahap 3 -->
+                    <button onclick="initChallenge(3)" class="w-full bg-white hover:bg-purple-50 border-4 border-purple-400 rounded-3xl p-6 text-left card-shadow flex items-center justify-between group transition">
+                        <div class="flex items-center gap-4">
+                            <div class="text-4xl">🌳</div>
+                            <div>
+                                <h3 class="text-2xl font-black text-purple-600">TAHAP 3: 9 SUKU KATA</h3>
+                                <p class="text-slate-600 font-bold">BA, BI, BU, MA, MI, MU, SA, SI, SU</p>
+                            </div>
+                        </div>
+                        <div class="bg-purple-500 text-white p-3 rounded-2xl group-hover:scale-110 transition">
+                            <i class="fa-solid fa-arrow-right text-xl"></i>
+                        </div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- AKTIVITI 1: DENGAR DAN SEBUT -->
+            <div id="screen-act1" class="screen-view hidden">
+                <div class="bg-white border-4 border-amber-300 rounded-3xl p-6 sm:p-8 card-shadow max-w-xl mx-auto text-center">
+                    <div class="flex justify-between items-center mb-4">
+                        <button onclick="showScreen('activities-menu')" class="text-slate-500 hover:text-slate-700 font-bold">
+                            <i class="fa-solid fa-arrow-left"></i> Kembali
+                        </button>
+                        <span class="text-xs font-bold bg-amber-100 text-amber-800 px-3 py-1 rounded-full">Aktiviti 1: Dengar & Sebut</span>
+                    </div>
+
+                    <!-- Arahan -->
+                    <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-3 mb-6">
+                        <p id="act1-instruction" class="text-lg font-bold text-amber-900">Tekan butang untuk mendengar sebutan.</p>
+                    </div>
+
+                    <!-- Kad Suku Kata Besar -->
+                    <div id="act1-card" class="bg-amber-200 border-4 border-amber-400 rounded-3xl p-8 my-6 inline-block w-48 h-48 flex items-center justify-center mx-auto transition-all transform scale-100">
+                        <span id="act1-syllable" class="text-6xl font-black text-amber-900 font-headline">BA</span>
+                    </div>
+
+                    <!-- Butang Audio -->
+                    <div class="space-y-4">
+                        <button onclick="playAct1Audio()" class="btn-bounce w-full bg-amber-400 hover:bg-amber-500 text-slate-900 font-black text-2xl py-4 rounded-2xl border-b-4 border-amber-600 shadow-md flex items-center justify-center gap-3">
+                            <i class="fa-solid fa-volume-high text-3xl"></i> Dengar Bunyi
+                        </button>
+
+                        <div id="act1-repeat-prompt" class="hidden text-emerald-600 font-black text-xl animate-bounce pt-2">
+                            🗣️ "Mari sebut bersama-sama!"
+                        </div>
+                    </div>
+
+                    <!-- Kawalan Navigasi -->
+                    <div class="flex justify-between items-center mt-8 pt-4 border-t border-slate-100">
+                        <button onclick="prevAct1()" class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold px-4 py-2 rounded-xl">
+                            <i class="fa-solid fa-chevron-left"></i> Sebelum
+                        </button>
+                        <span id="act1-counter" class="font-bold text-slate-500">1 / 9</span>
+                        <button onclick="nextAct1()" class="bg-amber-500 hover:bg-amber-600 text-white font-bold px-4 py-2 rounded-xl">
+                            Seterusnya <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AKTIVITI 2: PILIH SUKU KATA YANG BETUL -->
+            <div id="screen-act2" class="screen-view hidden">
+                <div class="bg-white border-4 border-emerald-300 rounded-3xl p-6 sm:p-8 card-shadow max-w-2xl mx-auto text-center">
+                    <div class="flex justify-between items-center mb-4">
+                        <button onclick="showScreen('activities-menu')" class="text-slate-500 hover:text-slate-700 font-bold">
+                            <i class="fa-solid fa-arrow-left"></i> Kembali
+                        </button>
+                        <span class="text-xs font-bold bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full">Aktiviti 2: Pilih Suku Kata</span>
+                    </div>
+
+                    <p class="text-lg font-bold text-emerald-900 mb-4">"Pilih suku kata pertama bagi perkataan ini."</p>
+
+                    <!-- Paparan Gambar -->
+                    <div class="bg-emerald-50 rounded-2xl border-2 border-emerald-200 p-4 mb-6 inline-block">
+                        <div id="act2-image" class="text-7xl mb-2">⚽</div>
+                        <div id="act2-word-hint" class="text-2xl font-black tracking-widest text-slate-700">_ _ L A</div>
+                    </div>
+
+                    <!-- Pilihan Jawapan -->
+                    <div id="act2-options" class="grid grid-cols-3 gap-3 sm:gap-4 mb-6">
+                        <!-- Pilihan dimasukkan secara dinamik -->
+                    </div>
+
+                    <!-- Kotak Maklum Balas -->
+                    <div id="act2-feedback" class="min-h-[50px] flex items-center justify-center">
+                        <span class="text-slate-400 font-bold text-sm">Tekan satu suku kata di atas.</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AKTIVITI 3: PADANKAN SUKU KATA -->
+            <div id="screen-act3" class="screen-view hidden">
+                <div class="bg-white border-4 border-sky-300 rounded-3xl p-6 sm:p-8 card-shadow max-w-3xl mx-auto">
+                    <div class="flex justify-between items-center mb-4">
+                        <button onclick="showScreen('activities-menu')" class="text-slate-500 hover:text-slate-700 font-bold">
+                            <i class="fa-solid fa-arrow-left"></i> Kembali
+                        </button>
+                        <span class="text-xs font-bold bg-sky-100 text-sky-800 px-3 py-1 rounded-full">Aktiviti 3: Padankan</span>
+                    </div>
+
+                    <p class="text-center text-lg font-bold text-sky-900 mb-6">Klik suku kata di sebelah kiri, kemudian klik gambar yang betul di sebelah kanan!</p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                        <!-- Suku kata (Kiri) -->
+                        <div id="act3-left" class="space-y-3">
+                            <!-- Kad suku kata -->
+                        </div>
+
+                        <!-- Gambar (Kanan) -->
+                        <div id="act3-right" class="space-y-3">
+                            <!-- Kad gambar -->
+                        </div>
+                    </div>
+
+                    <div id="act3-feedback" class="mt-6 text-center font-bold text-lg min-h-[30px] text-sky-700"></div>
+                </div>
+            </div>
+
+            <!-- AKTIVITI 4: BINA PERKATAAN -->
+            <div id="screen-act4" class="screen-view hidden">
+                <div class="bg-white border-4 border-purple-300 rounded-3xl p-6 sm:p-8 card-shadow max-w-xl mx-auto text-center">
+                    <div class="flex justify-between items-center mb-4">
+                        <button onclick="showScreen('activities-menu')" class="text-slate-500 hover:text-slate-700 font-bold">
+                            <i class="fa-solid fa-arrow-left"></i> Kembali
+                        </button>
+                        <span class="text-xs font-bold bg-purple-100 text-purple-800 px-3 py-1 rounded-full">Aktiviti 4: Bina Perkataan</span>
+                    </div>
+
+                    <p class="text-lg font-bold text-purple-900 mb-4">"Susun suku kata untuk membina perkataan."</p>
+
+                    <!-- Gambar Sasaran -->
+                    <div class="bg-purple-50 rounded-2xl border-2 border-purple-200 p-4 mb-6 inline-block">
+                        <div id="act4-image" class="text-7xl mb-1">📚</div>
+                        <div id="act4-word-label" class="text-slate-500 font-bold text-sm">BUKU</div>
+                    </div>
+
+                    <!-- Petak Pengumpulan / Dropzone -->
+                    <div class="flex justify-center gap-3 mb-6 min-h-[70px] bg-slate-100 p-3 rounded-2xl border-2 border-dashed border-slate-300" id="act4-dropzone">
+                        <!-- Suku kata yang dipilih akan muncul di sini -->
+                    </div>
+
+                    <!-- Pilihan Kad Suku Kata -->
+                    <div id="act4-cards" class="flex flex-wrap justify-center gap-3 mb-6">
+                        <!-- Kad suku kata pilihan -->
+                    </div>
+
+                    <div class="flex gap-3 justify-center">
+                        <button onclick="resetAct4()" class="bg-slate-200 hover:bg-slate-300 font-bold px-4 py-2 rounded-xl text-slate-700">
+                            <i class="fa-solid fa-rotate-right"></i> Semula
+                        </button>
+                    </div>
+
+                    <div id="act4-feedback" class="mt-4 font-bold text-lg min-h-[30px]"></div>
+                </div>
+            </div>
+
+            <!-- AKTIVITI 5: TANGKAP SUKU KATA -->
+            <div id="screen-act5" class="screen-view hidden">
+                <div class="bg-white border-4 border-pink-300 rounded-3xl p-6 card-shadow max-w-2xl mx-auto text-center relative overflow-hidden">
+                    <div class="flex justify-between items-center mb-2">
+                        <button onclick="stopAct5Game(); showScreen('activities-menu')" class="text-slate-500 hover:text-slate-700 font-bold">
+                            <i class="fa-solid fa-arrow-left"></i> Kembali
+                        </button>
+                        <span class="text-xs font-bold bg-pink-100 text-pink-800 px-3 py-1 rounded-full">Aktiviti 5: Tangkap Suku Kata</span>
+                    </div>
+
+                    <div class="bg-pink-100 rounded-2xl p-3 mb-4 flex justify-between items-center px-6">
+                        <div>
+                            <span class="text-sm font-bold text-slate-600">Sasarannya:</span>
+                            <span id="act5-target" class="text-3xl font-black text-pink-600 ml-2 font-headline">BA</span>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-sm font-bold text-slate-600">Mata:</span>
+                            <span id="act5-score" class="text-3xl font-black text-amber-500 ml-2">0</span>
+                        </div>
+                    </div>
+
+                    <!-- Kawasan Permainan -->
+                    <div id="act5-arena" class="relative bg-slate-900 rounded-2xl h-72 w-full overflow-hidden border-4 border-slate-700 my-2 cursor-pointer">
+                        <div id="act5-start-overlay" class="absolute inset-0 bg-slate-900/90 flex flex-col items-center justify-center text-white z-10">
+                            <h3 class="text-2xl font-black mb-2">Permainan Tangkap Suku Kata</h3>
+                            <p class="text-slate-300 text-sm mb-4">Klik/Ketuk suku kata sasaran sebelum hilang!</p>
+                            <button onclick="startAct5Game()" class="bg-pink-500 hover:bg-pink-600 text-white font-black text-xl py-3 px-8 rounded-full border-b-4 border-pink-700 btn-bounce">
+                                MULA MAIN ▶️
+                            </button>
+                        </div>
+                    </div>
+
+                    <p class="text-xs text-slate-400 font-bold">Tangkap suku kata yang betul untuk kumpul bintang ⭐!</p>
+                </div>
+            </div>
+
+            <!-- SKRIN CABARAN INTERAKTIF (3, 5, 9 SUKU KATA) -->
+            <div id="screen-challenge-play" class="screen-view hidden">
+                <div class="bg-white border-4 border-teal-300 rounded-3xl p-6 sm:p-8 card-shadow max-w-xl mx-auto text-center">
+                    <div class="flex justify-between items-center mb-4">
+                        <button onclick="showScreen('challenges-menu')" class="text-slate-500 hover:text-slate-700 font-bold">
+                            <i class="fa-solid fa-arrow-left"></i> Kembali
+                        </button>
+                        <span id="challenge-badge-title" class="text-xs font-bold bg-teal-100 text-teal-800 px-3 py-1 rounded-full">Tahap 1</span>
+                    </div>
+
+                    <p class="text-lg font-bold text-slate-700 mb-2">Dengar audio, kemudian pilih suku kata yang betul:</p>
+
+                    <button onclick="playChallengeTargetAudio()" class="btn-bounce bg-teal-400 hover:bg-teal-500 text-slate-900 px-6 py-3 rounded-2xl font-black text-xl border-b-4 border-teal-600 shadow-md inline-flex items-center gap-2 mb-6">
+                        <i class="fa-solid fa-volume-high text-2xl"></i> Dengar Suku Kata
+                    </button>
+
+                    <!-- Pilihan Suku Kata -->
+                    <div id="challenge-options" class="grid grid-cols-3 gap-3 mb-6">
+                        <!-- Diisi secara dinamik -->
+                    </div>
+
+                    <div id="challenge-feedback" class="min-h-[40px] font-bold text-lg"></div>
+
+                    <div class="mt-4 pt-4 border-t border-slate-100 flex justify-between text-sm text-slate-500 font-bold">
+                        <span id="challenge-progress-text">Soalan 1 daripada 3</span>
+                        <span id="challenge-score-text">Betul: 0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HALAMAN PENCAPAIAN / LENCANA -->
+            <div id="screen-achievements" class="screen-view hidden">
+                <div class="bg-white border-4 border-purple-300 rounded-3xl p-6 sm:p-8 card-shadow max-w-2xl mx-auto">
+                    <div class="flex justify-between items-center mb-6">
+                        <button onclick="showScreen('home')" class="bg-slate-200 hover:bg-slate-300 font-bold px-4 py-2 rounded-2xl flex items-center gap-2">
+                            <i class="fa-solid fa-arrow-left"></i> Menu Utama
+                        </button>
+                        <h2 class="text-2xl sm:text-3xl font-black text-purple-700">PENCAPAIAN SAYA</h2>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+                        <!-- Lencana 1 -->
+                        <div id="badge-1" class="border-4 border-slate-200 rounded-2xl p-4 text-center bg-slate-50 opacity-50 transition">
+                            <div class="text-5xl mb-2">🥉</div>
+                            <h4 class="font-black text-slate-800">Penjelajah Suku Kata</h4>
+                            <p class="text-xs text-slate-500 mt-1">Selesaikan Cabaran 3 Suku Kata</p>
+                        </div>
+                        <!-- Lencana 2 -->
+                        <div id="badge-2" class="border-4 border-slate-200 rounded-2xl p-4 text-center bg-slate-50 opacity-50 transition">
+                            <div class="text-5xl mb-2">🥈</div>
+                            <h4 class="font-black text-slate-800">Pakar Suku Kata</h4>
+                            <p class="text-xs text-slate-500 mt-1">Selesaikan Cabaran 5 Suku Kata</p>
+                        </div>
+                        <!-- Lencana 3 -->
+                        <div id="badge-3" class="border-4 border-slate-200 rounded-2xl p-4 text-center bg-slate-50 opacity-50 transition">
+                            <div class="text-5xl mb-2">🥇</div>
+                            <h4 class="font-black text-slate-800">Juara Suku Kata</h4>
+                            <p class="text-xs text-slate-500 mt-1">Selesaikan Cabaran 9 Suku Kata</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-purple-50 p-4 rounded-2xl border-2 border-purple-200 text-center">
+                        <p class="font-bold text-purple-900 text-lg">“Syabas! Kamu semakin hebat membaca!” 🌟</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAPARAN AKHIR / KEPUTUSAN (SUMMARY) -->
+            <div id="screen-summary" class="screen-view hidden">
+                <div class="bg-white border-4 border-amber-300 rounded-3xl p-8 card-shadow max-w-lg mx-auto text-center">
+                    <div class="text-6xl mb-2">🎉</div>
+                    <h2 class="text-4xl font-black text-amber-500 mb-1 font-headline">TAHNIAH!</h2>
+                    <p class="text-slate-600 font-bold mb-6">Kamu telah selesai belajar suku kata.</p>
+
+                    <!-- Stat Card -->
+                    <div class="bg-amber-50 rounded-2xl p-4 border-2 border-amber-200 space-y-3 mb-6">
+                        <div class="flex justify-between items-center border-b border-amber-200 pb-2">
+                            <span class="text-slate-600 font-bold">Jumlah Bintang:</span>
+                            <span class="text-2xl font-black text-amber-500 flex items-center gap-1">
+                                <i class="fa-solid fa-star"></i> <span id="summary-stars">0</span>
+                            </span>
+                        </div>
+                        <div class="flex justify-between items-center border-b border-amber-200 pb-2">
+                            <span class="text-slate-600 font-bold">Jawapan Betul:</span>
+                            <span id="summary-correct" class="text-2xl font-black text-emerald-600">0</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-slate-600 font-bold">Lencana Baharu:</span>
+                            <span id="summary-badge" class="text-xl font-black text-purple-600">-</span>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="grid grid-cols-2 gap-3">
+                        <button onclick="showScreen('challenges-menu')" class="btn-bounce bg-amber-400 hover:bg-amber-500 text-slate-900 font-black py-3 px-4 rounded-2xl border-b-4 border-amber-600">
+                            🔄 Main Lagi
+                        </button>
+                        <button onclick="showScreen('home')" class="btn-bounce bg-teal-500 hover:bg-teal-600 text-white font-black py-3 px-4 rounded-2xl border-b-4 border-teal-700">
+                            🏠 Menu Utama
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="p-3 text-center text-xs text-slate-500 font-bold">
+        Aplikasi Interaktif Pemulihan Khas Bahasa Melayu • Jom Kenal Suku Kata
+    </footer>
+
+    <!-- LOGIK SKRIP JAVASCRIPT -->
+    <script>
+        // --- DATA & NEGERI GLOBAL ---
+        let totalStars = 0;
+        let unlockedBadges = [false, false, false];
+
+        // Suku Kata Keseluruhan
+        const allSyllables = ['BA', 'BI', 'BU', 'MA', 'MI', 'MU', 'SA', 'SI', 'SU'];
+
+        // Voice Synthesis Audio Helper
+        function speak(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel(); // Hentikan yang terdahulu
+                const utterance = new SpeechSynthesisUtterance(text.toLowerCase());
+                utterance.lang = 'ms-MY'; // Bahasa Melayu
+                utterance.rate = 0.8; // Sebutan lebih perlahan untuk pemulihan
+                utterance.pitch = 1.1;
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        function addStars(count) {
+            totalStars += count;
+            document.getElementById('star-count').innerText = totalStars;
+        }
+
+        // Tunjuk skrin
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen-view').forEach(s => s.classList.add('hidden'));
+            const target = document.getElementById(`screen-${screenId}`);
+            if (target) {
+                target.classList.remove('hidden');
+            }
+            updateBadgesUI();
+        }
+
+        function startLearningSequence() {
+            initAct1();
+        }
+
+        // --- AKTIVITI 1: DENGAR DAN SEBUT ---
+        let act1Index = 0;
+        const act1Data = ['BA', 'BI', 'BU', 'MA', 'MI', 'MU', 'SA', 'SI', 'SU'];
+
+        function initAct1() {
+            act1Index = 0;
+            renderAct1();
+            showScreen('act1');
+        }
+
+        function renderAct1() {
+            const current = act1Data[act1Index];
+            document.getElementById('act1-syllable').innerText = current;
+            document.getElementById('act1-counter').innerText = `${act1Index + 1} / ${act1Data.length}`;
+            document.getElementById('act1-repeat-prompt').classList.add('hidden');
+            
+            // Animasi Bounce ringkas
+            const card = document.getElementById('act1-card');
+            card.classList.remove('scale-105');
+            setTimeout(() => card.classList.add('scale-105'), 50);
+        }
+
+        function playAct1Audio() {
+            const current = act1Data[act1Index];
+            speak(current);
+            document.getElementById('act1-repeat-prompt').classList.remove('hidden');
+            addStars(1);
+        }
+
+        function nextAct1() {
+            if (act1Index < act1Data.length - 1) {
+                act1Index++;
+                renderAct1();
+            } else {
+                initAct2(); // Automatik ke Aktiviti 2 selepas tamat
+            }
+        }
+
+        function prevAct1() {
+            if (act1Index > 0) {
+                act1Index--;
+                renderAct1();
+            }
+        }
+
+
+        // --- AKTIVITI 2: PILIH SUKU KATA YANG BETUL ---
+        let act2Index = 0;
+        const act2Data = [
+            { image: '⚽', wordHint: '_ _ L A', correct: 'BO', options: ['BA', 'BO', 'BU'] },
+            { image: '📖', wordHint: '_ _ K U', correct: 'BU', options: ['BA', 'BI', 'BU'] },
+            { image: '👁️', wordHint: '_ _ T A', correct: 'MA', options: ['MA', 'MI', 'MU'] },
+            { image: '🛋️', wordHint: '_ _ J A', correct: 'ME', options: ['MA', 'ME', 'MI'] },
+            { image: '👕', wordHint: '_ _ J U', correct: 'BA', options: ['BA', 'BO', 'BU'] }
+        ];
+
+        function initAct2() {
+            act2Index = 0;
+            renderAct2();
+            showScreen('act2');
+        }
+
+        function renderAct2() {
+            const item = act2Data[act2Index];
+            document.getElementById('act2-image').innerText = item.image;
+            document.getElementById('act2-word-hint').innerText = item.wordHint;
+            document.getElementById('act2-feedback').innerHTML = '<span class="text-slate-400 font-bold text-sm">Tekan satu suku kata di atas.</span>';
+
+            const optsContainer = document.getElementById('act2-options');
+            optsContainer.innerHTML = '';
+
+            const colors = ['bg-blue-400 border-blue-600', 'bg-amber-400 border-amber-600', 'bg-emerald-400 border-emerald-600'];
+
+            item.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = `btn-bounce ${colors[idx % 3]} text-white font-black text-3xl py-6 rounded-2xl border-b-4 shadow-md font-headline`;
+                btn.innerText = opt;
+                btn.onclick = () => checkAct2Answer(opt, item.correct);
+                optsContainer.appendChild(btn);
+            });
+        }
+
+        function checkAct2Answer(selected, correct) {
+            const feedbackEl = document.getElementById('act2-feedback');
+            speak(selected);
+
+            if (selected === correct) {
+                confetti({ particleCount: 40, spread: 60, origin: { y: 0.7 } });
+                addStars(2);
+                feedbackEl.innerHTML = '<span class="text-emerald-600 font-black text-xl animate-bounce">🎉 Syabas! Jawapan kamu betul!</span>';
+                setTimeout(() => {
+                    act2Index++;
+                    if (act2Index < act2Data.length) {
+                        renderAct2();
+                    } else {
+                        initAct3();
+                    }
+                }, 1500);
+            } else {
+                feedbackEl.innerHTML = '<span class="text-amber-600 font-bold text-base">💡 Cuba lagi. Dengar bunyi suku kata.</span>';
+            }
+        }
+
+
+        // --- AKTIVITI 3: PADANKAN SUKU KATA ---
+        let selectedAct3Syllable = null;
+        const act3Pairs = [
+            { id: 1, syllable: 'BA', image: '👕', label: 'BAJU' },
+            { id: 2, syllable: 'BO', image: '⚽', label: 'BOLA' },
+            { id: 3, syllable: 'BU', image: '📖', label: 'BUKU' },
+            { id: 4, syllable: 'MA', image: '👁️', label: 'MATA' },
+            { id: 5, syllable: 'ME', image: '🛋️', label: 'MEJA' }
+        ];
+        let act3Matched = [];
+
+        function initAct3() {
+            selectedAct3Syllable = null;
+            act3Matched = [];
+            showScreen('act3');
+            renderAct3();
+        }
+
+        function renderAct3() {
+            const leftContainer = document.getElementById('act3-left');
+            const rightContainer = document.getElementById('act3-right');
+            const feedbackEl = document.getElementById('act3-feedback');
+            feedbackEl.innerText = '';
+
+            leftContainer.innerHTML = '';
+            rightContainer.innerHTML = '';
+
+            // Suku kata di sebelah kiri
+            act3Pairs.forEach(pair => {
+                const isMatched = act3Matched.includes(pair.id);
+                const btn = document.createElement('button');
+                btn.disabled = isMatched;
+                btn.className = `w-full p-4 rounded-2xl font-black text-2xl border-b-4 transition flex justify-between items-center font-headline ${
+                    isMatched ? 'bg-slate-200 border-slate-300 text-slate-400 line-through' :
+                    selectedAct3Syllable === pair.id ? 'bg-sky-400 text-white border-sky-600 ring-4 ring-sky-200' :
+                    'bg-sky-100 hover:bg-sky-200 text-sky-900 border-sky-300'
+                }`;
+                btn.innerHTML = `<span>${pair.syllable}</span> <i class="fa-solid fa-volume-high text-lg opacity-60"></i>`;
+                btn.onclick = () => {
+                    selectedAct3Syllable = pair.id;
+                    speak(pair.syllable);
+                    renderAct3();
+                };
+                leftContainer.appendChild(btn);
+            });
+
+            // Gambar di sebelah kanan (Diacak)
+            const shuffledRight = [...act3Pairs].sort((a, b) => a.label.localeCompare(b.label));
+
+            shuffledRight.forEach(pair => {
+                const isMatched = act3Matched.includes(pair.id);
+                const btn = document.createElement('button');
+                btn.disabled = isMatched;
+                btn.className = `w-full p-3 rounded-2xl font-bold text-lg border-b-4 transition flex items-center gap-4 ${
+                    isMatched ? 'bg-slate-200 border-slate-300 text-slate-400 opacity-60' :
+                    'bg-emerald-50 hover:bg-emerald-100 text-slate-800 border-emerald-300'
+                }`;
+                btn.innerHTML = `<span class="text-3xl">${pair.image}</span> <span class="font-black text-slate-700">${pair.label}</span>`;
+                btn.onclick = () => {
+                    if (!selectedAct3Syllable) {
+                        feedbackEl.innerText = 'Pilih suku kata di sebelah kiri dahulu!';
+                        return;
+                    }
+                    if (selectedAct3Syllable === pair.id) {
+                        act3Matched.push(pair.id);
+                        selectedAct3Syllable = null;
+                        addStars(2);
+                        confetti({ particleCount: 25, spread: 50 });
+                        speak("Betul!");
+                        if (act3Matched.length === act3Pairs.length) {
+                            setTimeout(() => initAct4(), 1200);
+                        } else {
+                            renderAct3();
+                        }
+                    } else {
+                        feedbackEl.innerText = 'Padanan tidak tepat. Cuba lagi!';
+                        speak("Cuba lagi");
+                    }
+                };
+                rightContainer.appendChild(btn);
+            });
+        }
+
+
+        // --- AKTIVITI 4: BINA PERKATAAN ---
+        let act4Index = 0;
+        const act4Data = [
+            { image: '⚽', targetWord: 'BOLA', correctSyllables: ['BO', 'LA'], distractor: 'MA' },
+            { image: '📖', targetWord: 'BUKU', correctSyllables: ['BU', 'KU'], distractor: 'SA' },
+            { image: '👁️', targetWord: 'MATA', correctSyllables: ['MA', 'TA'], distractor: 'BI' },
+            { image: '👕', targetWord: 'BAJU', correctSyllables: ['BA', 'JU'], distractor: 'MI' }
+        ];
+        let act4Constructed = [];
+
+        function initAct4() {
+            act4Index = 0;
+            renderAct4();
+            showScreen('act4');
+        }
+
+        function renderAct4() {
+            const item = act4Data[act4Index];
+            act4Constructed = [];
+
+            document.getElementById('act4-image').innerText = item.image;
+            document.getElementById('act4-word-label').innerText = item.targetWord;
+            document.getElementById('act4-feedback').innerText = '';
+
+            updateAct4Dropzone();
+
+            // Sediakan Kad Pilihan
+            const allCards = [...item.correctSyllables, item.distractor].sort(() => Math.random() - 0.5);
+            const cardsContainer = document.getElementById('act4-cards');
+            cardsContainer.innerHTML = '';
+
+            allCards.forEach(syl => {
+                const btn = document.createElement('button');
+                btn.className = 'btn-bounce bg-purple-400 hover:bg-purple-500 text-white font-black text-3xl py-4 px-6 rounded-2xl border-b-4 border-purple-700 shadow-md font-headline';
+                btn.innerText = syl;
+                btn.onclick = () => {
+                    speak(syl);
+                    act4Constructed.push(syl);
+                    updateAct4Dropzone();
+                    checkAct4Completion();
+                };
+                cardsContainer.appendChild(btn);
+            });
+        }
+
+        function updateAct4Dropzone() {
+            const dropzone = document.getElementById('act4-dropzone');
+            dropzone.innerHTML = '';
+
+            if (act4Constructed.length === 0) {
+                dropzone.innerHTML = '<span class="text-slate-400 text-sm font-bold flex items-center">Tekan kad suku kata di bawah untuk membina perkataan</span>';
+                return;
+            }
+
+            act4Constructed.forEach(syl => {
+                const tile = document.createElement('div');
+                tile.className = 'bg-amber-300 text-amber-950 font-black text-3xl px-5 py-3 rounded-xl border-2 border-amber-400 font-headline animate-bounce';
+                tile.innerText = syl;
+                dropzone.appendChild(tile);
+            });
+        }
+
+        function resetAct4() {
+            act4Constructed = [];
+            document.getElementById('act4-feedback').innerText = '';
+            updateAct4Dropzone();
+        }
+
+        function checkAct4Completion() {
+            const item = act4Data[act4Index];
+            if (act4Constructed.length === item.correctSyllables.length) {
+                const built = act4Constructed.join('');
+                if (built === item.targetWord) {
+                    confetti({ particleCount: 50 });
+                    addStars(3);
+                    speak(built);
+                    document.getElementById('act4-feedback').innerHTML = `<span class="text-purple-600 font-black">🎉 Hebat! Kamu berjaya membina perkataan ${built}!</span>`;
+                    setTimeout(() => {
+                        act4Index++;
+                        if (act4Index < act4Data.length) {
+                            renderAct4();
+                        } else {
+                            initAct5();
+                        }
+                    }, 1800);
+                } else {
+                    document.getElementById('act4-feedback').innerHTML = `<span class="text-amber-600 font-bold">Cuba lagi! Susunan belum betul.</span>`;
+                }
+            }
+        }
+
+
+        // --- AKTIVITI 5: PERMAINAN TANGKAP SUKU KATA ---
+        let act5Score = 0;
+        let act5Interval = null;
+        let act5CurrentTarget = 'BA';
+
+        function initAct5() {
+            showScreen('act5');
+            document.getElementById('act5-start-overlay').classList.remove('hidden');
+        }
+
+        function startAct5Game() {
+            act5Score = 0;
+            document.getElementById('act5-score').innerText = act5Score;
+            document.getElementById('act5-start-overlay').classList.add('hidden');
+            
+            setNextAct5Target();
+            if (act5Interval) clearInterval(act5Interval);
+            
+            // Rejang kemunculan suku kata secara berkala
+            act5Interval = setInterval(spawnAct5Bubble, 1200);
+        }
+
+        function stopAct5Game() {
+            if (act5Interval) clearInterval(act5Interval);
+            const arena = document.getElementById('act5-arena');
+            // Padamkan bubble
+            const bubbles = arena.querySelectorAll('.act5-bubble');
+            bubbles.forEach(b => b.remove());
+        }
+
+        function setNextAct5Target() {
+            const targets = ['BA', 'MA', 'SA', 'BI', 'BU', 'LA'];
+            act5CurrentTarget = targets[Math.floor(Math.random() * targets.length)];
+            document.getElementById('act5-target').innerText = act5CurrentTarget;
+            speak("Tangkap suku kata " + act5CurrentTarget);
+        }
+
+        function spawnAct5Bubble() {
+            const arena = document.getElementById('act5-arena');
+            if (!arena) return;
+
+            const syllables = ['BA', 'MA', 'SA', 'BI', 'BU', 'LA', 'MI', 'SU'];
+            const syl = syllables[Math.floor(Math.random() * syllables.length)];
+
+            const bubble = document.createElement('button');
+            bubble.className = 'act5-bubble absolute bg-pink-500 text-white font-black text-xl rounded-full w-14 h-14 sm:w-16 sm:h-16 flex items-center justify-center border-4 border-white shadow-lg font-headline transition transform hover:scale-110';
+            
+            // Posisi Rawak
+            const maxX = arena.clientWidth - 70;
+            const maxY = arena.clientHeight - 70;
+            bubble.style.left = Math.max(10, Math.floor(Math.random() * maxX)) + 'px';
+            bubble.style.top = Math.max(10, Math.floor(Math.random() * maxY)) + 'px';
+
+            bubble.innerText = syl;
+
+            bubble.onclick = (e) => {
+                e.stopPropagation();
+                if (syl === act5CurrentTarget) {
+                    act5Score++;
+                    addStars(1);
+                    document.getElementById('act5-score').innerText = act5Score;
+                    speak("Betul");
+                    confetti({ particleCount: 15, origin: { x: e.clientX / window.innerWidth, y: e.clientY / window.innerHeight } });
+                    setNextAct5Target();
+                } else {
+                    speak("Bukan");
+                }
+                bubble.remove();
+            };
+
+            arena.appendChild(bubble);
+
+            // Hilangkan bubble selepas 2.5 saat
+            setTimeout(() => {
+                if (bubble.parentElement) {
+                    bubble.remove();
+                }
+            }, 2500);
+        }
+
+
+        // --- CABARAN 3, 5, DAN 9 SUKU KATA ---
+        let currentChallengeLevel = 1;
+        let challengeIndex = 0;
+        let challengeScore = 0;
+        let challengeList = [];
+
+        function initChallenge(level) {
+            currentChallengeLevel = level;
+            challengeIndex = 0;
+            challengeScore = 0;
+
+            if (level === 1) {
+                challengeList = ['BA', 'BI', 'BU'];
+                document.getElementById('challenge-badge-title').innerText = '🌱 Tahap 1 (3 Suku Kata)';
+            } else if (level === 2) {
+                challengeList = ['BA', 'BI', 'BU', 'MA', 'MI'];
+                document.getElementById('challenge-badge-title').innerText = '🌿 Tahap 2 (5 Suku Kata)';
+            } else {
+                challengeList = ['BA', 'BI', 'BU', 'MA', 'MI', 'MU', 'SA', 'SI', 'SU'];
+                document.getElementById('challenge-badge-title').innerText = '🌳 Tahap 3 (9 Suku Kata)';
+            }
+
+            showScreen('challenge-play');
+            renderChallengeQuestion();
+        }
+
+        function renderChallengeQuestion() {
+            const targetSyl = challengeList[challengeIndex];
+            document.getElementById('challenge-feedback').innerText = '';
+            document.getElementById('challenge-progress-text').innerText = `Soalan ${challengeIndex + 1} daripada ${challengeList.length}`;
+            document.getElementById('challenge-score-text').innerText = `Betul: ${challengeScore}`;
+
+            // Sedia pilihan
+            let options = [targetSyl];
+            while (options.length < 3) {
+                const randomSyl = allSyllables[Math.floor(Math.random() * allSyllables.length)];
+                if (!options.includes(randomSyl)) {
+                    options.push(randomSyl);
+                }
+            }
+            options.sort(() => Math.random() - 0.5);
+
+            const container = document.getElementById('challenge-options');
+            container.innerHTML = '';
+
+            options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = 'btn-bounce bg-teal-400 hover:bg-teal-500 text-white font-black text-3xl py-6 rounded-2xl border-b-4 border-teal-700 shadow-md font-headline';
+                btn.innerText = opt;
+                btn.onclick = () => checkChallengeAnswer(opt, targetSyl);
+                container.appendChild(btn);
+            });
+
+            // Sebut automatik
+            playChallengeTargetAudio();
+        }
+
+        function playChallengeTargetAudio() {
+            const targetSyl = challengeList[challengeIndex];
+            speak(targetSyl);
+        }
+
+        function checkChallengeAnswer(selected, correct) {
+            if (selected === correct) {
+                challengeScore++;
+                addStars(2);
+                confetti({ particleCount: 30 });
+                speak("Syabas");
+                document.getElementById('challenge-feedback').innerHTML = '<span class="text-emerald-600 font-black animate-bounce">🎉 Syabas! Jawapan Kamu Betul!</span>';
+                
+                setTimeout(() => {
+                    challengeIndex++;
+                    if (challengeIndex < challengeList.length) {
+                        renderChallengeQuestion();
+                    } else {
+                        finishChallenge();
+                    }
+                }, 1300);
+            } else {
+                document.getElementById('challenge-feedback').innerHTML = '<span class="text-amber-600 font-bold">Cuba lagi! Dengar sebutan semula.</span>';
+                speak("Cuba lagi");
+            }
+        }
+
+        function finishChallenge() {
+            // Unlock lencana mengikut tahap
+            unlockedBadges[currentChallengeLevel - 1] = true;
+            updateBadgesUI();
+
+            const badgeNames = ['Penjelajah Suku Kata 🥉', 'Pakar Suku Kata 🥈', 'Juara Suku Kata 🥇'];
+
+            document.getElementById('summary-stars').innerText = totalStars;
+            document.getElementById('summary-correct').innerText = `${challengeScore} / ${challengeList.length}`;
+            document.getElementById('summary-badge').innerText = badgeNames[currentChallengeLevel - 1];
+
+            showScreen('summary');
+        }
+
+        function updateBadgesUI() {
+            unlockedBadges.forEach((unlocked, idx) => {
+                const el = document.getElementById(`badge-${idx + 1}`);
+                if (el) {
+                    if (unlocked) {
+                        el.classList.remove('opacity-50', 'bg-slate-50', 'border-slate-200');
+                        el.classList.add('bg-purple-100', 'border-purple-400', 'shadow-md');
+                    }
+                }
+            });
+        }
+
+        // Mula pada skrin utama
+        window.onload = function() {
+            showScreen('home');
+        };
+    </script>
+</body>
+</html>
